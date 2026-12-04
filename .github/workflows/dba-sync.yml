@@ -1,0 +1,18 @@
+name: dba-sync
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+       - '.github/workflows/dba-*'
+
+jobs:
+  sync-workflow:
+    uses: oceaneering/it_dba_sync_workflow/.github/workflows/dba-sync.yml@v1
+    with:
+      sync-path: .github/workflows
+      sync-pattern: dba-
+    secrets:
+      github-app-id: ${{ secrets.IT_BS_UIPATH_APP_APPID }}
+      github-app-privatekey: ${{ secrets.IT_BS_UIPATH_APP_PRIVATEKEY }}

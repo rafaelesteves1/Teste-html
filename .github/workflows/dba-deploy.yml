@@ -1,0 +1,17 @@
+name: dba-deploy
+
+on: 
+  workflow_dispatch: 
+  push:  
+    branches: [dev] 
+    paths-ignore: 
+      - '.github/workflows/**' 
+      
+jobs:
+  build-deploy:
+    uses: oceaneering/it_dba_pwsh_cicd_uipath_workflow/.github/workflows/dba-deploy.yml@v1
+    secrets: inherit
+    with:
+      deploy-folder: package
+      project-file: project.json
+      asset-file: Assets.csv
